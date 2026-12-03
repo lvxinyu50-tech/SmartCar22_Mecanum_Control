@@ -1,0 +1,11 @@
+Ubuntu clang version 14.0.0-1ubuntu1.1
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /home/lxy/.cache/smartcar22-control-clang14/usr/bin
+/home/lxy/.cache/smartcar22-control-clang14/usr/bin/clang-14 -Ialgo -Iapp -Ibsp -Isim_pc -std=c99 -O2 -Wall -Wextra -Werror -pedantic tests/test_algo.c tests/test_app.c algo/imu_heading.c algo/mecanum_kinematics.c algo/pid_controller.c algo/ramp_limiter.c algo/vofa_protocol.c app/chassis_app.c -lm -o tests/test_algo
+/home/lxy/.cache/smartcar22-control-clang14/usr/bin/clang-14 -Ialgo -Iapp -Ibsp -Isim_pc -std=c99 -O2 -Wall -Wextra -Werror -pedantic algo/imu_heading.c algo/mecanum_kinematics.c algo/pid_controller.c algo/ramp_limiter.c algo/vofa_protocol.c app/chassis_app.c sim_pc/headless.c sim_pc/main_sim.c sim_pc/motor_plant.c sim_pc/sim_chassis.c sim_pc/vofa_udp_bridge.c -lm -o sim_pc/mecanum_sim
+Application sequences: calibration, tuning, ESTOP, faults PASS
+Unit checks: 2217, failures: 0, PASS
+Step PASS | Heading PASS | Square + moving ESTOP PASS
+justfloat: 100.00 Hz wall clock; ten channels, tuning, calibration gate, mode changes, ESTOP latch PASS
+firewater: 100.00 Hz wall clock; ten channels, tuning, calibration gate, mode changes, ESTOP latch PASS

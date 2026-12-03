@@ -1,0 +1,15 @@
+gcc --version
+gcc.exe (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Ialgo -Ibsp -Iapp -Isim_pc algo/imu_heading.c algo/mecanum_kinematics.c algo/pid_controller.c algo/ramp_limiter.c algo/vofa_protocol.c tests/test_algo.c tests/test_app.c app/chassis_app.c -lm -o tests/test_algo.exe
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Ialgo -Ibsp -Iapp -Isim_pc algo/imu_heading.c algo/mecanum_kinematics.c algo/pid_controller.c algo/ramp_limiter.c algo/vofa_protocol.c app/chassis_app.c sim_pc/headless.c sim_pc/main_sim.c sim_pc/motor_plant.c sim_pc/sim_chassis.c sim_pc/vofa_udp_bridge.c -lws2_32 -lwinmm -lm -o sim_pc/mecanum_sim.exe
+.\tests\test_algo.exe 
+Application sequences: calibration, tuning, ESTOP, faults PASS
+Unit checks: 2217, failures: 0, PASS
+.\sim_pc\mecanum_sim.exe --headless
+Step PASS | Heading PASS | Square + moving ESTOP PASS
+C:\Users\ASUS\.local\bin\python.exe tools/plot_verify.py
+Saved outputs/pid_step_response.png and outputs/square_path_verify.png
